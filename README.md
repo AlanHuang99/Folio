@@ -9,6 +9,7 @@ An open-source Android reader for self-hosted [FreshRSS](https://freshrss.org/),
 [![Build](https://github.com/AlanHuang99/Folio/actions/workflows/build.yml/badge.svg)](https://github.com/AlanHuang99/Folio/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/AlanHuang99/Folio)](https://github.com/AlanHuang99/Folio/releases/latest)
+[![F-Droid](https://img.shields.io/f-droid/v/com.folio.reader)](https://f-droid.org/packages/com.folio.reader/)
 
 </div>
 
@@ -26,15 +27,15 @@ Folio connects to a FreshRSS server (or any server that speaks the Google Reader
 
 - Connect to a self-hosted FreshRSS server with your Google Reader API credentials
 - Sign in to multiple accounts and switch between them
-- Browse subscriptions and categories — All, Unread, Starred, by category, by feed — with unread counts and feed icons
+- Browse subscriptions and categories (All, Unread, Starred, by category, and by feed) with unread counts and feed icons
 - Manage feeds in the app: add a feed by URL, rename, move between folders, and unsubscribe; rename and delete folders
 - Article list with title, feed, time, excerpt, thumbnail, and read/unread state; pull-to-refresh and paging
 - Reader view: article HTML rendered to native text with inline images; swipe between articles; star, mark read/unread, share, open in browser
 - Reader mode: fetch the original page and read the clean, full-text article
-- Background sync and offline-resilient read/star — changes queue locally and sync when the connection returns
+- Background sync and offline-resilient read/star; changes queue locally and sync when the connection returns
 - Search recent articles by title, feed, or text
 - Nine selectable looks (in-app theme + matching launcher icon), light/dark, and Material You
-- Free software (GPLv3) — no proprietary dependencies, no tracking, no advertising
+- Free software (GPLv3), with no proprietary dependencies, tracking, or advertising
 
 ## Requirements
 
@@ -43,7 +44,7 @@ Folio connects to a FreshRSS server (or any server that speaks the Google Reader
 
 ## Install
 
-Download the latest APK from the [Releases](https://github.com/AlanHuang99/Folio/releases/latest) page. Publishing on F-Droid is planned.
+Install Folio from [F-Droid](https://f-droid.org/packages/com.folio.reader/) or download the developer-signed APK from [GitHub Releases](https://github.com/AlanHuang99/Folio/releases/latest).
 
 ## Build from source
 
@@ -56,7 +57,7 @@ cd Folio
 ./gradlew installDebug           # install on a connected device
 ```
 
-The release build compiles from source without any signing secrets (it produces an unsigned APK that can be signed downstream), which keeps the project friendly to F-Droid-style builds.
+The release build compiles from source without signing secrets. F-Droid builds Folio from source and verifies that it matches the developer-signed GitHub APK.
 
 ## Tech stack
 
@@ -72,7 +73,7 @@ The release build compiles from source without any signing secrets (it produces 
 
 ## Contributing
 
-Issues and pull requests are welcome — please open an issue first for anything substantial. See [CONTRIBUTING.md](CONTRIBUTING.md), and [ROADMAP.md](ROADMAP.md) for planned work.
+Issues and pull requests are welcome. Please open an issue first for anything substantial. See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md) for planned work.
 
 ## License
 
