@@ -89,6 +89,17 @@ class ArticleHtmlParserTest {
     }
 
     @Test
+    fun `continues ordered list numbering after an image item`() {
+        val blocks = ArticleHtmlParser.parse(
+            "<ol start=\"4\"><li>Four</li><li><img src=\"photo.jpg\"></li><li>Six</li></ol>",
+        )
+
+        assertTrue((blocks[0] as ArticleBlock.Text).html.contains("start=\"4\""))
+        assertEquals(ArticleBlock.Image("photo.jpg"), blocks[1])
+        assertTrue((blocks[2] as ArticleBlock.Text).html.contains("start=\"6\""))
+    }
+
+    @Test
     fun `resolves a relative image against the article url`() {
         val blocks = ArticleHtmlParser.parse(
             "<img src=\"../images/photo.jpg\">",

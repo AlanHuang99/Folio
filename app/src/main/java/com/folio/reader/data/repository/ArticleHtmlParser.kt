@@ -60,15 +60,20 @@ object ArticleHtmlParser {
                     }
 
                     val run = StringBuilder()
+                    val isOrderedList = node.tagName() == "ol"
+                    var orderedListPosition = node.attr("start").toIntOrNull() ?: 1
+                    var runStart = orderedListPosition
                     fun flushRun() {
                         if (run.isEmpty()) return
                         val wrapper = node.clone().empty()
+                        if (isOrderedList) wrapper.attr("start", runStart.toString())
                         wrapper.html(run.toString())
                         addText(wrapper.outerHtml())
                         run.setLength(0)
                     }
 
                     node.childNodes().forEach { child ->
+                        if (run.isEmpty()) runStart = orderedListPosition
                         val containsImage = child is Element &&
                             (child.tagName() == "img" || child.tagName() == "picture" ||
                                 child.selectFirst("img, picture") != null)
@@ -77,6 +82,9 @@ object ArticleHtmlParser {
                             visit(child)
                         } else {
                             run.append(child.outerHtml())
+                        }
+                        if (isOrderedList && child is Element && child.tagName() == "li") {
+                            orderedListPosition = (child.attr("value").toIntOrNull() ?: orderedListPosition) + 1
                         }
                     }
                     flushRun()
