@@ -1,10 +1,16 @@
 # Changelog
 
-All notable changes to Folio are documented here. The format is based on
-[Keep a Changelog](https://keepachangelog.com/), and the project follows semantic
-versioning.
+All notable changes to Folio are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/), and the project follows semantic versioning.
 
 ## [Unreleased]
+
+### Added
+- Long-press and hover tooltips for every icon-only action.
+
+### Fixed
+- Article and reader-mode images now render when nested in common HTML wrappers, use lazy-loading attributes, or refer to relative URLs.
+- Article headings, lists, quotes, emphasis, and links retain their formatting, and links remain tappable.
+- The cold-launch splash screen now follows the selected Light, Dark, or System default theme without an opposite-color flash.
 
 ## [0.9.0] - 2026-06-14
 
@@ -33,7 +39,7 @@ versioning.
 ## [0.6.0] - 2026-06-13
 
 ### Changed
-- Reproducible-build hardening: pin the JDK toolchain to 17 so release builds are byte-for-byte identical across environments — a prerequisite for F-Droid's reproducible, developer-signed builds.
+- Reproducible-build hardening: pin the JDK toolchain to 17 so release builds are byte-for-byte identical across environments, a prerequisite for F-Droid's reproducible, developer-signed builds.
 
 ## [0.5.0] - 2026-06-13
 
@@ -44,7 +50,7 @@ versioning.
 ## [0.4.0] - 2026-06-13
 
 ### Added
-- Reader mode: a Safari-style toggle in the reader that fetches the original article page and shows the clean, full-text content (with images) instead of the feed's summary — useful for feeds that only publish a teaser.
+- Reader mode: a Safari-style toggle in the reader that fetches the original article page and shows the clean, full-text content (with images) instead of the feed's summary, which is useful for feeds that only publish a teaser.
 
 ## [0.3.0] - 2026-06-13
 
@@ -66,10 +72,6 @@ versioning.
 ## [0.1.0] - 2026-06-13
 
 ### Added
-- Initial project scaffold: Jetpack Compose + Material 3, Hilt, Retrofit/OkHttp/Gson,
-  Coil, DataStore, single-activity MVVM structure.
-- Charcoal app icon (adaptive, with a themed-icon monochrome layer) and the default
-  Charcoal Material 3 theme (light and dark).
-- Release pipeline: tag-driven GitHub Actions build with signing degradation, plus
-  F-Droid reproducibility settings (DependencyInfoBlock disabled, baseline-profile
-  generation off, R8 pinned).
+- Initial project scaffold: Jetpack Compose + Material 3, Hilt, Retrofit/OkHttp/Gson, Coil, DataStore, single-activity MVVM structure.
+- Charcoal app icon (adaptive, with a themed-icon monochrome layer) and the default Charcoal Material 3 theme (light and dark).
+- Release pipeline: tag-driven GitHub Actions build with signing degradation, plus F-Droid reproducibility settings (DependencyInfoBlock disabled, baseline-profile generation off, R8 pinned).
