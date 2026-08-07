@@ -10,7 +10,7 @@ All notable changes to Folio are documented here. The format is based on [Keep a
 ### Fixed
 - Article and reader-mode images now render when nested in common HTML wrappers, use lazy-loading attributes, or refer to relative URLs.
 - Article headings, lists, quotes, emphasis, and links retain their formatting, and links remain tappable.
-- The cold-launch splash screen now follows the selected Light, Dark, or System default theme without an opposite-color flash.
+- On Android 12 and newer, the cold-launch splash screen now follows the selected Light, Dark, or System default theme. On Android 8 through 11, it follows the device theme.
 
 ## [0.9.0] - 2026-06-14
 

@@ -8,7 +8,7 @@ Resolve Folio GitHub issues 1 through 4 on one focused branch:
 - Preserve common article formatting such as headings, lists, quotes, emphasis, and links.
 - Resolve relative image URLs and common lazy-loading attributes against the article URL.
 - Show a plain tooltip when any icon-only button is long-pressed or hovered.
-- Match the cold-launch splash screen to Folio's selected Light, Dark, or System default theme.
+- Match the cold-launch splash screen to Folio's selected Light, Dark, or System default theme on Android 12 and newer, including the reported Android 16 environment. On Android 8 through 11, where the platform cannot persist an app-local night override for the pre-process starting window, match the device theme and apply Folio's explicit override as soon as the process starts.
 
 The implementation must remain free of proprietary dependencies, support Android API 26 and newer, preserve the existing HorizontalPager reader navigation, and keep JavaScript disabled by avoiding WebView-based article rendering.
 
@@ -30,7 +30,7 @@ Dynamic actions will use the action that will occur, such as `Star` versus `Unst
 
 Folio will use a dedicated `Theme.Folio.Starting` derived from `Theme.SplashScreen`, with `postSplashScreenTheme` pointing to the normal app theme. Light and night resource variants will define contrasting splash backgrounds and the launcher foreground icon.
 
-The selected `ThemeMode` will also be applied to Android's resource configuration. On API 31 and newer, `UiModeManager.setApplicationNightMode` will persist the app-specific mode so the system can choose the correct splash before activity creation. On API 26 through 30, AppCompat DayNight mode will supply the corresponding `night` resource qualifier. Startup restores the persisted mode before the first activity is created, and changing the setting updates both DataStore and the platform mode.
+The selected `ThemeMode` will also be applied to Android's resource configuration. On API 31 and newer, `UiModeManager.setApplicationNightMode` will persist the app-specific mode so the system can choose the correct splash before activity creation. On API 26 through 30, the starting window follows the device's `night` resource qualifier because Android does not provide a persistent app-local night override before the process launches; AppCompat applies Folio's explicit override before the first activity is created. Startup restores the persisted mode before the first activity, and changing the setting updates both DataStore and the platform mode.
 
 ## Testing
 

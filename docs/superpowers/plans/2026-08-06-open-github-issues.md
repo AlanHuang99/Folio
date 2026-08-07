@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Resolve Folio GitHub issues 1 through 4 with richer article rendering, complete icon-button tooltips, and a splash screen that follows the selected app theme.
+**Goal:** Resolve Folio GitHub issues 1 through 4 with richer article rendering, complete icon-button tooltips, and an Android 12+ splash screen that follows the selected app theme while older Android versions follow the device theme until Folio starts.
 
 **Architecture:** Keep the Compose reader and Coil image pipeline, but make the pure Jsoup parser recursively separate images from formatted HTML and let an Android `TextView` render the standard `HtmlCompat` spans without lossy conversion. Centralize icon-only actions behind a Material 3 tooltip wrapper. Apply `ThemeMode` to Android's app-local night configuration and use a dedicated day/night splash theme.
 
@@ -215,7 +215,7 @@ git commit -m "feat: add icon button tooltips"
 
 - [ ] **Step 1: Add AppCompat and failing night-mode mapping tests**
 
-Add stable `androidx.appcompat:appcompat:1.7.1`. Create tests asserting `LIGHT` maps to `MODE_NIGHT_NO`, `DARK` maps to `MODE_NIGHT_YES`, and `SYSTEM` maps to `UiModeManager.MODE_NIGHT_AUTO` for API 31 plus `AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM` for older APIs. `MODE_NIGHT_AUTO` clears the package-specific yes/no override by producing an undefined package night configuration.
+Add stable `androidx.appcompat:appcompat:1.7.1`. Create tests asserting `LIGHT` maps to `MODE_NIGHT_NO`, `DARK` maps to `MODE_NIGHT_YES`, and `SYSTEM` maps to `UiModeManager.MODE_NIGHT_AUTO` for API 31 plus `AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM` for older APIs. `MODE_NIGHT_AUTO` clears the package-specific yes/no override by producing an undefined package night configuration. On API 26 through 30, document that the pre-process starting window follows the device theme because AppCompat state is process-local.
 
 - [ ] **Step 2: Run the focused tests and verify they fail because the controller and mappings are absent**
 
