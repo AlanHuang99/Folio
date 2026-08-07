@@ -36,7 +36,7 @@ The selected `ThemeMode` will also be applied to Android's resource configuratio
 
 Parser regression tests will first demonstrate failures for nested images, images mixed with paragraph text, lazy-loaded sources, `picture` sources, relative URLs, and document order. Theme-mode mapping will have pure unit coverage. Compose instrumentation will long-press the reusable icon button and assert that its tooltip appears.
 
-After focused tests pass, verification will include the complete debug unit suite, lint, debug APK assembly, unsigned minified release assembly, and Android instrumentation on the Wi-Fi-connected K60. Device checks will cover a real FreshRSS article and reader-mode article, image loading, visible semantic formatting, tappable links, long-press tooltips, and cold launches in Light, Dark, and System default modes. Temporary diagnostic files and device artifacts will be removed after testing.
+After focused tests pass, verification will include the complete debug unit suite, lint, debug APK assembly, unsigned minified release assembly, and Android instrumentation on the Wi-Fi-connected K60. Debug builds will use a `.debug` application ID suffix so device testing cannot replace or conflict with the production-signed installation. Device checks will cover a real FreshRSS article and reader-mode article, image loading, visible semantic formatting, tappable links, long-press tooltips, and cold launches in Light, Dark, and System default modes. Temporary diagnostic files and device artifacts will be removed after testing.
 
 ## GitHub Delivery
 
