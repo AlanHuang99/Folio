@@ -99,9 +99,8 @@ object ArticleHtmlParser {
                 add(srcsetCandidate(it.attr("srcset")))
             }
         }
-        directCandidates.firstOrNull { !it.isNullOrBlank() }?.let { return it }
-
-        return picture
+        val direct = directCandidates.filterNotNull().filter { it.isNotBlank() }
+        val pictureCandidate = picture
             ?.select("source")
             ?.asSequence()
             ?.mapNotNull { source ->
@@ -110,6 +109,11 @@ object ArticleHtmlParser {
                     ?: source.attr("src").takeIf { it.isNotBlank() }
             }
             ?.lastOrNull()
+
+        return direct.firstOrNull { !it.startsWith("data:", ignoreCase = true) }
+            ?: pictureCandidate?.takeUnless { it.startsWith("data:", ignoreCase = true) }
+            ?: direct.firstOrNull()
+            ?: pictureCandidate
     }
 
     private fun srcsetCandidate(srcset: String): String? = srcset

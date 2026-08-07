@@ -80,6 +80,15 @@ class ArticleHtmlParserTest {
     }
 
     @Test
+    fun `uses picture source instead of an inline placeholder`() {
+        val blocks = ArticleHtmlParser.parse(
+            "<picture><source srcset=\"https://example.com/photo.webp\"><img src=\"data:image/gif;base64,placeholder\"></picture>",
+        )
+
+        assertEquals(ArticleBlock.Image("https://example.com/photo.webp"), blocks.single())
+    }
+
+    @Test
     fun `resolves a relative image against the article url`() {
         val blocks = ArticleHtmlParser.parse(
             "<img src=\"../images/photo.jpg\">",
