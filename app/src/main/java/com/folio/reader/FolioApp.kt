@@ -5,8 +5,13 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
+import com.folio.reader.data.SettingsStore
 import com.folio.reader.data.sync.SyncScheduler
+import com.folio.reader.ui.theme.NightModeController
+import com.folio.reader.ui.theme.ThemeMode
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -15,8 +20,16 @@ class FolioApp : Application(), ImageLoaderFactory {
     @Inject
     lateinit var syncScheduler: SyncScheduler
 
+    @Inject
+    lateinit var settingsStore: SettingsStore
+
+    @Inject
+    lateinit var nightModeController: NightModeController
+
     override fun onCreate() {
         super.onCreate()
+        val themeMode = runBlocking { ThemeMode.fromName(settingsStore.themeMode.first()) }
+        nightModeController.apply(themeMode)
         // Schedule periodic sync and flush any queued read/star actions on launch.
         syncScheduler.schedulePeriodicSync()
         syncScheduler.requestSync()

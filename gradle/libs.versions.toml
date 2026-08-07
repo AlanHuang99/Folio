@@ -15,6 +15,7 @@ lifecycle = "2.8.4"
 activityCompose = "1.9.1"
 coreKtx = "1.13.1"
 splashscreen = "1.0.1"
+appcompat = "1.7.1"
 junit = "4.13.2"
 jsoup = "1.17.2"
 room = "2.6.1"
@@ -43,6 +44,7 @@ androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 androidx-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 
 # Hilt
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
