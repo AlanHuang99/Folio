@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="splash_background">#FBFBFD</color>
     <color name="ic_bg_charcoal">#2A2D31</color>
     <color name="ic_bg_evergreen">#15564A</color>
     <color name="ic_bg_slate">#3A4A66</color>

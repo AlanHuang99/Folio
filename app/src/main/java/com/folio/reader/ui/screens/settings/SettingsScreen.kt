@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -49,6 +48,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.folio.reader.BuildConfig
 import com.folio.reader.data.Account
+import com.folio.reader.ui.components.TooltipIconButton
 import com.folio.reader.ui.theme.Appearance
 import com.folio.reader.ui.theme.ThemeMode
 import com.folio.reader.ui.theme.ThemeViewModel
@@ -78,10 +78,10 @@ fun SettingsScreen(
                     )
                 },
                 trailingContent = {
-                    IconButton(onClick = { removeTarget = account }) {
+                    TooltipIconButton(label = "Remove account", onClick = { removeTarget = account }) {
                         Icon(
                             Icons.Filled.Delete,
-                            contentDescription = "Remove account",
+                            contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

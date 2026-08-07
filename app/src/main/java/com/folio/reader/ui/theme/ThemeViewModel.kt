@@ -20,13 +20,14 @@ data class ThemePrefs(
 @HiltViewModel
 class ThemeViewModel @Inject constructor(
     private val settings: SettingsStore,
+    private val nightModeController: NightModeController,
 ) : ViewModel() {
 
     val prefs: StateFlow<ThemePrefs> =
         combine(settings.appearance, settings.themeMode, settings.dynamicColor) { appearance, mode, dynamic ->
             ThemePrefs(
                 appearance = Appearance.fromName(appearance),
-                mode = runCatching { ThemeMode.valueOf(mode ?: "SYSTEM") }.getOrDefault(ThemeMode.SYSTEM),
+                mode = ThemeMode.fromName(mode),
                 dynamicColor = dynamic,
             )
         }.stateIn(viewModelScope, SharingStarted.Eagerly, ThemePrefs())
@@ -39,7 +40,10 @@ class ThemeViewModel @Inject constructor(
     }
 
     fun setMode(mode: ThemeMode) {
-        viewModelScope.launch { settings.setThemeMode(mode.name) }
+        viewModelScope.launch {
+            settings.setThemeMode(mode.name)
+            nightModeController.apply(mode)
+        }
     }
 
     fun setDynamicColor(enabled: Boolean) {

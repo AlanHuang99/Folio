@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -42,6 +41,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.folio.reader.data.repository.Article
+import com.folio.reader.ui.components.TooltipIconButton
 
 @Composable
 fun SearchScreen(
@@ -65,8 +65,8 @@ fun SearchScreen(
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { viewModel.onQuery("") }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Clear")
+                    TooltipIconButton(label = "Clear", onClick = { viewModel.onQuery("") }) {
+                        Icon(Icons.Filled.Close, contentDescription = null)
                     }
                 }
             },

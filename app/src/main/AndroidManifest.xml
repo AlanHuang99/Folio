@@ -20,7 +20,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Folio" />
+            android:theme="@style/Theme.Folio.Starting" />
 
         <activity-alias
             android:name=".LauncherCharcoal"
