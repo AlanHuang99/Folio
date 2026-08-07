@@ -4,6 +4,8 @@ All notable changes to Folio are documented here. The format is based on [Keep a
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-08-07
+
 ### Added
 - Long-press and hover tooltips for every icon-only action.
 

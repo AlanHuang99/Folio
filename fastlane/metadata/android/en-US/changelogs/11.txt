@@ -1,0 +1,1 @@
+Article and reader-mode images now display from nested, lazy-loaded, picture, and relative sources. Headings, lists, quotes, emphasis, and links retain their formatting. Long-press icon buttons to see their actions. On Android 12 and newer, the cold-start splash follows the selected theme.
