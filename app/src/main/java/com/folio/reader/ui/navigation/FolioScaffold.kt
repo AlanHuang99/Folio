@@ -14,7 +14,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -36,6 +35,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.folio.reader.data.api.GReaderEndpoints
+import com.folio.reader.ui.components.TooltipIconButton
 import com.folio.reader.ui.screens.articles.ArticleListScreen
 import com.folio.reader.ui.screens.feeds.FeedsScreen
 import com.folio.reader.ui.screens.login.LoginScreen
@@ -80,18 +80,18 @@ fun FolioScaffold(mainViewModel: MainViewModel = hiltViewModel()) {
                 title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     if (canGoBack) {
-                        IconButton(onClick = { navController.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        TooltipIconButton(label = "Back", onClick = { navController.popBackStack() }) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                         }
                     }
                 },
                 actions = {
                     if (!canGoBack) {
-                        IconButton(onClick = { navController.navigate(Routes.SEARCH) }) {
-                            Icon(Icons.Filled.Search, contentDescription = "Search")
+                        TooltipIconButton(label = "Search", onClick = { navController.navigate(Routes.SEARCH) }) {
+                            Icon(Icons.Filled.Search, contentDescription = null)
                         }
-                        IconButton(onClick = { menuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = "Menu")
+                        TooltipIconButton(label = "Menu", onClick = { menuOpen = true }) {
+                            Icon(Icons.Filled.MoreVert, contentDescription = null)
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(

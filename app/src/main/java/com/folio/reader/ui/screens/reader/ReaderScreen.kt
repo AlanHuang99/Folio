@@ -30,7 +30,6 @@ import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +46,7 @@ import coil.compose.AsyncImage
 import com.folio.reader.data.repository.Article
 import com.folio.reader.data.repository.ArticleBlock
 import com.folio.reader.data.repository.ArticleHtmlParser
+import com.folio.reader.ui.components.TooltipIconButton
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -178,42 +178,43 @@ private fun ReaderActionBar(
     val read = article?.isRead == true
     val readerActive = readerState is ReaderModeState.Content
     val readerLoading = readerState is ReaderModeState.Loading
+    val readerLabel = if (readerActive) "Show feed summary" else "Reader mode"
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onToggleReaderMode) {
+        TooltipIconButton(label = readerLabel, onClick = onToggleReaderMode) {
             if (readerLoading) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
                 Icon(
                     Icons.AutoMirrored.Filled.ChromeReaderMode,
-                    contentDescription = if (readerActive) "Show feed summary" else "Reader mode",
+                    contentDescription = null,
                     tint = if (readerActive) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        IconButton(onClick = onToggleStar) {
+        TooltipIconButton(label = if (starred) "Unstar" else "Star", onClick = onToggleStar) {
             Icon(
                 if (starred) Icons.Filled.Star else Icons.Filled.StarBorder,
-                contentDescription = if (starred) "Unstar" else "Star",
+                contentDescription = null,
                 tint = if (starred) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        IconButton(onClick = onToggleRead) {
+        TooltipIconButton(label = if (read) "Mark unread" else "Mark read", onClick = onToggleRead) {
             Icon(
                 if (read) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
-                contentDescription = if (read) "Mark unread" else "Mark read",
+                contentDescription = null,
                 tint = if (read) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        IconButton(onClick = onOpenInBrowser) {
-            Icon(Icons.Filled.OpenInBrowser, contentDescription = "Open in browser")
+        TooltipIconButton(label = "Open in browser", onClick = onOpenInBrowser) {
+            Icon(Icons.Filled.OpenInBrowser, contentDescription = null)
         }
-        IconButton(onClick = onShare) {
-            Icon(Icons.Filled.Share, contentDescription = "Share")
+        TooltipIconButton(label = "Share", onClick = onShare) {
+            Icon(Icons.Filled.Share, contentDescription = null)
         }
     }
 }

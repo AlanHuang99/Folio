@@ -29,7 +29,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,6 +52,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.folio.reader.data.repository.Article
+import com.folio.reader.ui.components.TooltipIconButton
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
@@ -176,18 +176,18 @@ private fun ArticleRow(
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            IconButton(onClick = onToggleStar) {
+            TooltipIconButton(label = if (article.isStarred) "Unstar" else "Star", onClick = onToggleStar) {
                 Icon(
                     if (article.isStarred) Icons.Filled.Star else Icons.Filled.StarBorder,
-                    contentDescription = if (article.isStarred) "Unstar" else "Star",
+                    contentDescription = null,
                     tint = if (article.isStarred) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            IconButton(onClick = onToggleRead) {
+            TooltipIconButton(label = if (article.isRead) "Mark unread" else "Mark read", onClick = onToggleRead) {
                 Icon(
                     if (article.isRead) Icons.Outlined.Circle else Icons.Filled.Circle,
-                    contentDescription = if (article.isRead) "Mark unread" else "Mark read",
+                    contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = if (article.isRead) MaterialTheme.colorScheme.onSurfaceVariant
                     else MaterialTheme.colorScheme.primary,

@@ -17,11 +17,11 @@ import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RssFeed
 import androidx.compose.material3.AlertDialog
@@ -32,7 +32,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -60,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.folio.reader.data.api.GReaderEndpoints
 import com.folio.reader.data.repository.FeedNode
+import com.folio.reader.ui.components.TooltipIconButton
 
 /** Which management dialog is currently open. */
 private sealed interface FeedDialog {
@@ -251,10 +251,13 @@ private fun CategoryHeader(
     ListItem(
         headlineContent = { Text(label, style = MaterialTheme.typography.titleMedium) },
         leadingContent = {
-            IconButton(onClick = onToggleCollapse) {
+            TooltipIconButton(
+                label = if (collapsed) "Expand $label" else "Collapse $label",
+                onClick = onToggleCollapse,
+            ) {
                 Icon(
-                    if (collapsed) Icons.Filled.KeyboardArrowRight else Icons.Filled.KeyboardArrowDown,
-                    contentDescription = if (collapsed) "Expand $label" else "Collapse $label",
+                    if (collapsed) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Filled.KeyboardArrowDown,
+                    contentDescription = null,
                 )
             }
         },
@@ -262,8 +265,8 @@ private fun CategoryHeader(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CountBadge(unread)
                 Box {
-                    IconButton(onClick = { menu = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = "Folder options")
+                    TooltipIconButton(label = "Folder options", onClick = { menu = true }) {
+                        Icon(Icons.Filled.MoreVert, contentDescription = null)
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text("Rename folder") },
@@ -295,8 +298,8 @@ private fun FeedRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CountBadge(feed.unreadCount)
                 Box {
-                    IconButton(onClick = { menu = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = "Feed options")
+                    TooltipIconButton(label = "Feed options", onClick = { menu = true }) {
+                        Icon(Icons.Filled.MoreVert, contentDescription = null)
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text("Rename") },
