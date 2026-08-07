@@ -91,8 +91,8 @@ fun ReaderScreen(viewModel: ReaderViewModel = hiltViewModel()) {
 private fun ArticlePage(article: Article, readerState: ReaderModeState) {
     val isLoading = readerState is ReaderModeState.Loading
     val html = (readerState as? ReaderModeState.Content)?.html ?: article.contentHtml
-    val blocks = remember(html, isLoading) {
-        if (isLoading) emptyList() else ArticleHtmlParser.parse(html)
+    val blocks = remember(html, isLoading, article.url) {
+        if (isLoading) emptyList() else ArticleHtmlParser.parse(html, article.url)
     }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item {
@@ -152,7 +152,7 @@ private fun ArticlePage(article: Article, readerState: ReaderModeState) {
 
                         is ArticleBlock.Image -> AsyncImage(
                             model = block.url,
-                            contentDescription = null,
+                            contentDescription = block.description,
                             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                             contentScale = ContentScale.FillWidth,
                         )
